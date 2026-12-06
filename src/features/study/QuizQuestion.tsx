@@ -24,7 +24,7 @@ export function QuizQuestion({
     (choice) => !card.answers.includes(choice),
   );
   const feedbackTone = answerCorrect
-    ? "border-green bg-green-soft text-green-dark"
+    ? "border-success bg-success-soft text-success"
     : hasIncorrectChoice || card.answers.length === 1
       ? "border-coral bg-coral-soft text-coral-dark"
       : "border-sand-line bg-sand text-subtle";
@@ -34,14 +34,14 @@ export function QuizQuestion({
       <h3 className="mb-4 mt-6 text-[23px] font-semibold leading-[1.45] tracking-[-.5px] max-[720px]:text-[20px]">
         {card.question}
       </h3>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
         <span>
           {card.answers.length > 1
             ? "Select all that apply"
             : "Select one answer"}
         </span>
         {card.answers.length > 1 && (
-          <span className="rounded-full bg-track px-2.5 py-1 font-mono text-[10px]">
+          <span className="rounded-full bg-track px-2.5 py-1 font-mono text-[12px]">
             {selections.length} selected
           </span>
         )}
@@ -60,17 +60,17 @@ export function QuizQuestion({
               : ""
             : isSelected
               ? isCorrectChoice
-                ? "border-green-line bg-green-soft text-green-dark hover:border-green-line hover:bg-green-soft"
+                ? "border-success-line bg-success-soft text-success hover:border-success-line hover:bg-success-soft"
                 : "border-coral-line bg-coral-soft text-coral-dark hover:border-coral-line hover:bg-coral-soft"
               : isCorrectChoice
-                ? "border-green-line bg-green-soft text-green-dark hover:border-green-line hover:bg-green-soft"
+                ? "border-success-line bg-success-soft text-success hover:border-success-line hover:bg-success-soft"
                 : "";
           const letterClass = !submitted
             ? isSelected
               ? "border-subtle bg-subtle text-on-accent"
               : ""
             : isCorrectChoice
-              ? "border-green bg-green text-on-accent"
+              ? "border-success bg-success text-on-accent"
               : isSelected
                 ? "border-coral bg-coral text-on-accent"
                 : "";
@@ -108,7 +108,7 @@ export function QuizQuestion({
       )}
       {submitted && (
         <div
-          className={`mt-4 flex flex-col gap-2 rounded-xl border-l-2 px-4 py-3 text-[13px] leading-relaxed ${feedbackTone}`}
+          className={`mt-4 flex flex-col gap-2 rounded-2xl border-l-2 px-4 py-3 text-[15px] leading-relaxed ${feedbackTone}`}
           aria-live="polite"
         >
           <strong className="font-semibold">
