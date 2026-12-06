@@ -236,7 +236,7 @@ export function CategoryProgress({
                     })}
                     <td className="px-2 py-3 text-left">
                       <button
-                        className="min-h-11 cursor-pointer whitespace-nowrap rounded-full border-0 bg-green-soft px-4 text-[13px] font-semibold text-green hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green disabled:cursor-not-allowed disabled:text-muted"
+                        className="min-h-11 cursor-pointer whitespace-nowrap rounded-full border-0 bg-green-soft px-4 text-[13px] font-semibold text-green-dark hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green disabled:cursor-not-allowed disabled:text-muted"
                         type="button"
                         disabled={total === 0}
                         onClick={() => onStartQuiz(domain.id)}
