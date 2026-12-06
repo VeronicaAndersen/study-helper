@@ -1,0 +1,79 @@
+import type { ExamDomain } from "./examDomains";
+import type { Flashcard } from "./gh300Deck";
+import {
+  getDomainReadiness,
+  getExamReadiness,
+  getNextDomain,
+} from "./readiness";
+import type { ReviewState } from "./studySession";
+
+export type ReadinessSummaryProps = {
+  readonly cards: readonly Flashcard[];
+  readonly domains: readonly ExamDomain[];
+  readonly review: ReviewState;
+};
+
+export function ReadinessSummary({
+  cards,
+  domains,
+  review,
+}: ReadinessSummaryProps) {
+  const domainReadiness = getDomainReadiness(cards, domains, review);
+  const { percent, covered, total } = getExamReadiness(
+    cards,
+    domainReadiness,
+    review,
+  );
+  const nextDomain = getNextDomain(domainReadiness);
+
+  return (
+    <section
+      className="mx-auto mb-10 max-w-[1100px] rounded-[22px] border border-line bg-paper p-6 shadow-[0_4px_24px_#0000000a] max-[720px]:p-4"
+      aria-labelledby="readiness-summary-heading"
+    >
+      <h2
+        id="readiness-summary-heading"
+        className="text-[22px] font-bold tracking-[-0.02em]"
+      >
+        Exam readiness
+      </h2>
+      <div className="mt-4 flex flex-wrap items-end gap-x-10 gap-y-5">
+        <div>
+          <p className="text-[56px] font-bold leading-none tracking-[-0.03em] tabular-nums max-[720px]:text-[44px]">
+            {percent}%
+          </p>
+          <p className="mt-2 text-[15px] text-muted">
+            Estimated exam readiness
+          </p>
+        </div>
+        <dl className="grid min-w-0 flex-1 gap-3 text-[15px] min-[721px]:grid-cols-2">
+          <div className="min-w-0">
+            <dt className="text-[13px] text-muted">Coverage</dt>
+            <dd className="mt-0.5 font-medium tabular-nums">
+              {covered} of {total} cards covered
+            </dd>
+          </div>
+          <div className="min-w-0">
+            <dt className="text-[13px] text-muted">Weakest domain</dt>
+            <dd className="mt-0.5 font-medium">
+              {nextDomain ? (
+                <>
+                  {nextDomain.domain.name}{" "}
+                  <span className="whitespace-nowrap text-coral-dark tabular-nums">
+                    · {Math.round(nextDomain.score * 100)}% learned
+                  </span>
+                </>
+              ) : (
+                <span className="text-muted">No domain cards yet</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <p className="mt-4 text-[13px] text-muted">
+        Weighted by exam-domain weights. Only cards marked learned count;
+        unseen, skipped and revisit cards count as not ready.
+      </p>
+    </section>
+  );
+}

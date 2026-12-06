@@ -20,6 +20,7 @@ import {
 import { flashcards as gh300Cards, type Flashcard } from "./gh300Deck";
 import { gh600Cards } from "./gh600Deck";
 import { QuizQuestion } from "./QuizQuestion";
+import { ReadinessSummary } from "./ReadinessSummary";
 import {
   appendAttempt,
   isAnswerCorrect,
@@ -1029,6 +1030,12 @@ export default function App() {
           )}
         </section>
       </section>
+
+      <ReadinessSummary
+        cards={flashcards}
+        domains={studyDomains}
+        review={review}
+      />
 
       <CategoryProgress
         key={selectedDeckId}
