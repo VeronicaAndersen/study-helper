@@ -1035,6 +1035,7 @@ export default function App() {
         cards={flashcards}
         domains={studyDomains}
         review={review}
+        onStartQuiz={startCategoryQuiz}
       />
 
       <CategoryProgress

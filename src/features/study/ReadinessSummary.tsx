@@ -1,3 +1,4 @@
+import { Target } from "lucide-react";
 import type { ExamDomain } from "./examDomains";
 import type { Flashcard } from "./gh300Deck";
 import {
@@ -11,12 +12,14 @@ export type ReadinessSummaryProps = {
   readonly cards: readonly Flashcard[];
   readonly domains: readonly ExamDomain[];
   readonly review: ReviewState;
+  readonly onStartQuiz: (domainId: string) => void;
 };
 
 export function ReadinessSummary({
   cards,
   domains,
   review,
+  onStartQuiz,
 }: ReadinessSummaryProps) {
   const domainReadiness = getDomainReadiness(cards, domains, review);
   const { percent, covered, total } = getExamReadiness(
@@ -70,6 +73,16 @@ export function ReadinessSummary({
           </div>
         </dl>
       </div>
+      {nextDomain && (
+        <button
+          className="mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-0 bg-green-soft px-4 py-2 text-left text-[13px] font-semibold text-green hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+          type="button"
+          onClick={() => onStartQuiz(nextDomain.domain.id)}
+        >
+          <Target className="size-4 shrink-0" aria-hidden="true" />
+          Practice {nextDomain.domain.name}
+        </button>
+      )}
       <p className="mt-4 text-[13px] text-muted">
         Weighted by exam-domain weights. Only cards marked learned count;
         unseen, skipped and revisit cards count as not ready.
