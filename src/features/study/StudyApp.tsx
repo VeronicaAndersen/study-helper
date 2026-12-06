@@ -540,7 +540,7 @@ export default function App() {
       )}
 
       <section
-        className="mx-auto my-12 grid max-w-[1100px] grid-cols-[240px_minmax(0,1fr)] items-start gap-16 max-[960px]:grid-cols-[200px_minmax(0,1fr)] max-[960px]:gap-8 max-[720px]:my-6 max-[720px]:flex max-[720px]:flex-col max-[720px]:gap-6"
+        className="mx-auto my-12 grid max-w-[1100px] grid-cols-[240px_minmax(0,1fr)] items-start gap-16 max-[960px]:grid-cols-[200px_minmax(0,1fr)] max-[960px]:gap-8 max-[720px]:my-6 max-[720px]:flex max-[720px]:flex-col max-[720px]:gap-6 scroll-mt-[72px] max-[720px]:scroll-mt-[64px]"
         id="study"
       >
         <aside
@@ -623,7 +623,7 @@ export default function App() {
                           type="button"
                           onClick={() => viewRevisitCard(index)}
                         >
-                          <span className="font-mono text-[11px] text-coral">
+                          <span className="font-mono text-[11px] text-coral-dark">
                             {card.subject}
                           </span>
                           <span className="text-[12px] leading-[1.4] text-ink">
@@ -908,7 +908,7 @@ export default function App() {
               </div>
             )}
             {mode === "flashcards" && dragOffset < -24 && (
-              <div className="pointer-events-none absolute left-[22px] top-[72px] z-[3] flex -rotate-[8deg] items-center gap-[5px] rounded-full border-2 border-coral bg-paper px-3 py-[6px] font-semibold text-[12px] tracking-[.04em] text-coral">
+              <div className="pointer-events-none absolute left-[22px] top-[72px] z-[3] flex -rotate-[8deg] items-center gap-[5px] rounded-full border-2 border-coral bg-paper px-3 py-[6px] font-semibold text-[12px] tracking-[.04em] text-coral-dark">
                 REVISIT <RotateCcw size={14} />
               </div>
             )}
@@ -959,7 +959,7 @@ export default function App() {
             <>
               <div className="mt-[25px] flex items-center justify-center gap-[15px] max-[720px]:mt-[22px] max-[720px]:gap-2">
                 <button
-                  className="flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-paper px-4 text-[15px] font-medium text-coral shadow-[0_1px_3px_#00000014] transition-colors hover:bg-coral-soft"
+                  className="flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-paper px-4 text-[15px] font-medium text-coral-dark shadow-[0_1px_3px_#00000014] transition-colors hover:bg-coral-soft"
                   onClick={() => moveCard("practice")}
                 >
                   <RotateCcw size={16} />
@@ -1030,7 +1030,7 @@ export default function App() {
       <footer className="flex min-h-[56px] items-center justify-between border-t border-line font-mono text-[11px] tracking-[.04em] text-muted max-[720px]:min-h-[48px]">
         <span>MAKE ROOM FOR CURIOSITY</span>
         <span className="font-sans text-[12px] tracking-normal">
-          One card at a time <span className="ml-[5px] text-coral">✳</span>
+          One card at a time <span className="ml-[5px] text-coral-dark">✳</span>
         </span>
       </footer>
     </main>

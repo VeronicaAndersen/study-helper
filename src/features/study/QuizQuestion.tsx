@@ -67,12 +67,12 @@ export function QuizQuestion({
                 : "";
           const letterClass = !submitted
             ? isSelected
-              ? "border-subtle bg-subtle text-on-accent"
+              ? "border-subtle bg-subtle text-paper"
               : ""
             : isCorrectChoice
-              ? "border-success bg-success text-on-accent"
+              ? "border-success bg-success text-paper"
               : isSelected
-                ? "border-coral bg-coral text-on-accent"
+                ? "border-coral-dark bg-coral-dark text-paper"
                 : "";
           return (
             <button
