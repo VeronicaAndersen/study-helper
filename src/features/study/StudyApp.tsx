@@ -202,6 +202,7 @@ export default function App() {
 
   const moveCard = useCallback(
     (direction: "learned" | "practice") => {
+      const at = Date.now();
       setStudy((current) => ({
         ...current,
         review: { ...current.review, [activeCard.id]: direction },
@@ -209,7 +210,7 @@ export default function App() {
         attempts: appendAttempt(current.attempts, {
           id: activeCard.id,
           correct: direction === "learned",
-          at: Date.now(),
+          at,
           mode: "flashcards",
         }),
       }));
@@ -375,6 +376,7 @@ export default function App() {
     setQuizSelections(selections);
     setQuizSubmitted(true);
     setQuizResults((current) => ({ ...current, [activeCard.id]: isCorrect }));
+    const at = Date.now();
     setStudy((current) => ({
       ...current,
       review: {
@@ -385,7 +387,7 @@ export default function App() {
       attempts: appendAttempt(current.attempts, {
         id: activeCard.id,
         correct: isCorrect,
-        at: Date.now(),
+        at,
         mode: "quiz",
       }),
     }));

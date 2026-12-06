@@ -28,6 +28,10 @@ export function ReadinessSummary({
     review,
   );
   const nextDomain = getNextDomain(domainReadiness);
+  const domainsWithCards = domainReadiness.filter(({ total }) => total > 0);
+  const allLearned =
+    domainsWithCards.length > 0 &&
+    domainsWithCards.every(({ score }) => score === 1);
 
   return (
     <section
@@ -57,7 +61,7 @@ export function ReadinessSummary({
             </dd>
           </div>
           <div className="min-w-0">
-            <dt className="text-[13px] text-muted">Weakest domain</dt>
+            <dt className="text-[13px] text-muted">Next best focus</dt>
             <dd className="mt-0.5 font-medium">
               {nextDomain ? (
                 <>
@@ -66,8 +70,14 @@ export function ReadinessSummary({
                     · {Math.round(nextDomain.score * 100)}% learned
                   </span>
                 </>
+              ) : allLearned ? (
+                <span className="text-success">All domains learned</span>
               ) : (
-                <span className="text-muted">No domain cards yet</span>
+                <span className="text-muted">
+                  {domainsWithCards.length > 0
+                    ? "No weighted focus available"
+                    : "No domain cards yet"}
+                </span>
               )}
             </dd>
           </div>
@@ -75,7 +85,7 @@ export function ReadinessSummary({
       </div>
       {nextDomain && (
         <button
-          className="mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-0 bg-green-soft px-4 py-2 text-left text-[13px] font-semibold text-green hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+          className="mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-0 bg-green-soft px-4 py-2 text-left text-[13px] font-semibold text-green-dark hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
           type="button"
           onClick={() => onStartQuiz(nextDomain.domain.id)}
         >

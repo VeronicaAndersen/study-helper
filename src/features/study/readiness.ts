@@ -74,6 +74,7 @@ export function getExamReadiness(
 /**
  * Picks the domain where studying gains the most: the largest
  * weight * (1 - score) among domains that have cards. Ties keep the first.
+ * Returns undefined when no domain has cards or no gap is left to close.
  */
 export function getNextDomain(
   domainReadiness: readonly DomainReadiness[],
@@ -88,5 +89,5 @@ export function getNextDomain(
       bestGap = gap;
     }
   }
-  return best;
+  return bestGap > 0 ? best : undefined;
 }
