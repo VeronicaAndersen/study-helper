@@ -489,6 +489,7 @@ export default function App() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      if (event.repeat) return;
       if (mode === "flashcards" && event.key === "ArrowRight" && isRevealed)
         moveCard("learned");
       if (mode === "flashcards" && event.key === "ArrowLeft")
