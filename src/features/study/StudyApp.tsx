@@ -21,6 +21,7 @@ import { flashcards as gh300Cards, type Flashcard } from "./gh300Deck";
 import { gh600Cards } from "./gh600Deck";
 import { QuizQuestion } from "./QuizQuestion";
 import {
+  appendAttempt,
   isAnswerCorrect,
   readSavedStudy,
   shuffle,
@@ -204,6 +205,12 @@ export default function App() {
         ...current,
         review: { ...current.review, [activeCard.id]: direction },
         skipped: current.skipped.filter((id) => id !== activeCard.id),
+        attempts: appendAttempt(current.attempts, {
+          id: activeCard.id,
+          correct: direction === "learned",
+          at: Date.now(),
+          mode: "flashcards",
+        }),
       }));
       advanceCard();
     },
@@ -374,6 +381,12 @@ export default function App() {
         [activeCard.id]: isCorrect ? "learned" : "practice",
       },
       skipped: current.skipped.filter((id) => id !== activeCard.id),
+      attempts: appendAttempt(current.attempts, {
+        id: activeCard.id,
+        correct: isCorrect,
+        at: Date.now(),
+        mode: "quiz",
+      }),
     }));
   }
 
@@ -411,6 +424,7 @@ export default function App() {
       review: {},
       skipped: [],
       mode: current.mode,
+      attempts: [],
     }));
     setIsRevisitMode(false);
     setRevisitCardIds([]);
