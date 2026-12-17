@@ -342,6 +342,39 @@ const sourceQuestions: SourceQuestion[] = [
     `Traceability connects every change to its trigger, reasoning and approvals. With cloud agent, commits are co-authored by the person who assigned the task.`,
   ],
 
+  [
+    `G2Q20. A developer added a copilot-setup-steps.yml workflow on a feature branch, but Copilot cloud agent ignores it. Which requirements must the workflow meet to be used? (Choose two.)`,
+    [
+      `It must be on the repository's default branch`,
+      `It must contain a single job named exactly copilot-setup-steps`,
+      `It must be referenced from .github/copilot-instructions.md`,
+      `It must run on a self-hosted runner`,
+    ],
+    [0, 1],
+    `The agent only picks up .github/workflows/copilot-setup-steps.yml from the default branch, and only a job named copilot-setup-steps. A workflow on a feature branch or with another job name is not used.`,
+  ],
+  [
+    `G2Q21. Test files need different guidance than application code, and the guidance should apply only when an agent works on matching files. What should you use?`,
+    [
+      `A file in .github/instructions/ named <name>.instructions.md with an applyTo glob in its frontmatter`,
+      `A longer .github/copilot-instructions.md that repeats the test rules in every section`,
+      `A comment at the top of every test file`,
+      `A separate repository for tests`,
+    ],
+    [0],
+    `Path-specific instruction files apply only to files that match their applyTo pattern. Repository-wide guidance belongs in .github/copilot-instructions.md or AGENTS.md.`,
+  ],
+  [
+    `G2Q22. A custom agent profile (.github/agents/<name>.agent.md) has YAML frontmatter and a Markdown body. Where do the agent's behavioral instructions, such as "always write tests first", go?`,
+    [
+      `In the Markdown body below the frontmatter`,
+      `In the description field of the frontmatter`,
+      `In a separate .github/copilot-instructions.md file only`,
+      `In a repository secret`,
+    ],
+    [0],
+    `The frontmatter holds metadata: a required description, plus optional settings such as name and tools. The Markdown body is the agent's prompt, where its instructions and conventions go.`,
+  ],
   // G3: Manage memory, state, and execution (10-15%)
   [
     `G3Q1. An agent needs the current conversation's recent tool results, a set of facts that should last across sessions, and a large internal knowledge base. Which memory types fit, in that order?`,
@@ -443,6 +476,39 @@ const sourceQuestions: SourceQuestion[] = [
     `Stale context leads to wrong edits. Versioning, expiry and re-validation keep it current.`,
   ],
 
+  [
+    `G3Q10. Which rules keep an agent's long-term memory store accurate over time? (Choose two.)`,
+    [
+      `Expire or revalidate each memory after a set period, and check it against the current code before use`,
+      `Prune memories whose source, such as a file or decision, has been removed or superseded`,
+      `Keep every memory forever, because more memory always improves results`,
+      `Let the agent overwrite memories silently without recording where they came from`,
+    ],
+    [0, 1],
+    `Expiration and pruning stop old facts from steering new work. Recording the source of each memory makes it possible to check and remove it later.`,
+  ],
+  [
+    `G3Q11. When is resetting an agent's memory, rather than pruning individual entries, the right choice?`,
+    [
+      `When the project changed fundamentally, for example after a framework migration, so most stored facts are wrong`,
+      `Every time the agent finishes a task, as a default`,
+      `When a single memory has a typo`,
+      `Whenever the agent produces one wrong answer`,
+    ],
+    [0],
+    `A reset is a blunt tool. Use it when most of the memory is invalid. For a few bad entries, prune them and keep the useful context.`,
+  ],
+  [
+    `G3Q12. A long agent session fills its context window with old tool output, and the agent starts losing track of the task. Which short-term memory strategy helps?`,
+    [
+      `Summarize or drop old tool output and keep the task goal, plan and key decisions in context`,
+      `Paste the full output of every command back into the prompt`,
+      `Start a new session and discard the plan`,
+      `Raise the model temperature`,
+    ],
+    [0],
+    `Short-term memory is limited. Keep what the task needs, such as goal, plan, decisions and current state, and compress or discard the rest.`,
+  ],
   // G4: Perform evaluation, error analysis, and tuning (15-20%)
   [
     `G4Q1. When specifying an agent task, what should you include besides the expected outcome?`,
@@ -550,6 +616,50 @@ const sourceQuestions: SourceQuestion[] = [
     `Refine memory usage and tool access based on evidence. Fewer, correct inputs usually improve behavior.`,
   ],
 
+  [
+    `G4Q11. Which are qualitative evaluation signals for agent-written pull requests? (Choose two.)`,
+    [
+      `Reviewer judgment on whether the change solves the real problem described in the issue`,
+      `Readability and maintainability of the code as assessed in code review`,
+      `The number of lines changed`,
+      `The percentage of tests that pass`,
+    ],
+    [0, 1],
+    `Qualitative signals come from human or rubric-based judgment. Counts such as lines changed or test pass rate are quantitative. A good evaluation uses both.`,
+  ],
+  [
+    `G4Q12. An agent's pull requests pass every test and lint check, but reviewers keep rejecting them because they solve a different problem than intended. What should the team change?`,
+    [
+      `Align the evaluation criteria with the intent, for example acceptance criteria from the issue and a reviewer check that the change matches them`,
+      `Add more lint rules`,
+      `Accept the pull requests, because all automated checks pass`,
+      `Remove the tests, since they are not catching the problem`,
+    ],
+    [0],
+    `Automated checks show that code works, not that it does what was intended. Criteria tied to the original intent close that gap.`,
+  ],
+  [
+    `G4Q13. Traces show an agent uses a file-write tool during a task that only requires analysis, and sometimes edits files by accident. Which tuning step is most direct?`,
+    [
+      `Remove write tools from that agent's tool list so it can only read and comment`,
+      `Add a sentence to the instructions asking the agent to be careful`,
+      `Give the agent more tools so it has better options`,
+      `Run the agent less often`,
+    ],
+    [0],
+    `Refining tool access is stronger than asking nicely in the prompt. If the agent cannot call the tool, it cannot misuse it.`,
+  ],
+  [
+    `G4Q14. An agent has access to dozens of MCP tools and often picks the wrong one for a task. Which changes are likely to improve tool selection? (Choose two.)`,
+    [
+      `Limit the agent to the tools its task needs`,
+      `Give tools clear names and descriptions that say when to use them`,
+      `Add more overlapping tools with similar names`,
+      `Hide the tool descriptions from the agent`,
+    ],
+    [0, 1],
+    `Fewer, clearly described tools reduce confusion. Large or overlapping tool sets make tool misuse more likely.`,
+  ],
   // G5: Orchestrate multi-agent coordination (15-20%)
   [
     `G5Q1. A workflow has a planner agent, then an implementer agent, then a reviewer agent, each using the previous agent's output. Which orchestration pattern is this?`,
@@ -684,6 +794,50 @@ const sourceQuestions: SourceQuestion[] = [
     `Retirement should hand over responsibilities and keep records, so past decisions remain auditable.`,
   ],
 
+  [
+    `G5Q13. A migration splits into ten independent modules that can each be updated separately, and the results must be combined into one report. Which orchestration pattern fits best?`,
+    [
+      `Fan-out/fan-in: run one agent per module in parallel, then aggregate their results`,
+      `A strict sequential pipeline where each module waits for the previous one`,
+      `One agent that handles all ten modules in a single long session`,
+      `Let agents pick modules at random with no aggregation step`,
+    ],
+    [0],
+    `Independent subtasks suit parallel fan-out. A fan-in step collects and checks the results. Sequential pipelines fit work where each step depends on the previous one.`,
+  ],
+  [
+    `G5Q14. A coordinator agent breaks a feature into subtasks, assigns them to specialist agents, checks their results and decides what happens next. What is this pattern called?`,
+    [
+      `Supervisor (hierarchical) orchestration`,
+      `Sequential pipeline`,
+      `Peer-to-peer voting`,
+      `Round-robin scheduling`,
+    ],
+    [0],
+    `In a supervisor pattern, one agent owns the plan and delegates to workers. It is a central place for decisions, handoffs and logging.`,
+  ],
+  [
+    `G5Q15. What should a handoff between two agents contain so the receiving agent can continue reliably? (Choose two.)`,
+    [
+      `A structured summary of what was done, the decisions made and what remains`,
+      `References to the artifacts produced, such as the branch, pull request or plan file`,
+      `Only the final line of the previous agent's output`,
+      `The previous agent's model name and temperature`,
+    ],
+    [0, 1],
+    `Explicit handoffs with state and artifact references prevent repeated work and lost decisions. They also document the workflow for later audit.`,
+  ],
+  [
+    `G5Q16. Two reviewer agents return contradictory verdicts on the same pull request: one approves, one requests changes for a security issue. How should the workflow resolve this?`,
+    [
+      `Apply a defined resolution rule, such as escalating to a human or treating the stricter security finding as blocking`,
+      `Use whichever verdict arrived first`,
+      `Ignore both verdicts and merge`,
+      `Rerun both agents until they agree`,
+    ],
+    [0],
+    `Contradictory outputs need a predefined rule. For risky findings, the safe default is to block and bring in a human.`,
+  ],
   // G6: Implement guardrails and accountability (10-15%)
   [
     `G6Q1. Why classify agent actions by operational, security and compliance risk?`,
@@ -772,6 +926,39 @@ const sourceQuestions: SourceQuestion[] = [
     ],
     [0, 1],
     `These controls keep a human in the loop: an independent review and approval before CI runs agent-written code.`,
+  ],
+  [
+    `G6Q9. Which practices support Responsible AI standards when agents contribute code? (Choose two.)`,
+    [
+      `Make agent-generated changes clearly identifiable, for example by agent author, labels or pull request descriptions`,
+      `Keep a named human accountable for approving and merging agent changes`,
+      `Hide which changes were written by an agent so reviewers stay unbiased`,
+      `Let the agent merge its own changes so no human is responsible`,
+    ],
+    [0, 1],
+    `Transparency and accountability are core Responsible AI principles. People must know what an agent did, and a human must own the outcome.`,
+  ],
+  [
+    `G6Q10. An issue assigned to an agent contains hidden text telling it to send repository secrets to an external URL. Which controls reduce this risk? (Choose two.)`,
+    [
+      `Restrict the agent's outbound network access with a firewall allowlist`,
+      `Do not give the agent access to secrets its task does not need`,
+      `Trust the agent to recognize malicious instructions on its own`,
+      `Give the agent admin rights so it can investigate the issue fully`,
+    ],
+    [0, 1],
+    `This is prompt injection. Enforced controls such as network limits and least privilege limit the damage even if the agent follows the injected instruction. They mitigate rather than eliminate the risk, so human review still matters.`,
+  ],
+  [
+    `G6Q11. Your organization's Responsible AI policy forbids agents from making changes that process personal data without a privacy review. How should you enforce this?`,
+    [
+      `Add an enforced check, such as required reviewers through CODEOWNERS for the affected paths, so these changes cannot merge without the review`,
+      `Mention the policy in the agent's instructions and rely on it`,
+      `Ask developers to remember the policy`,
+      `Disable agents for the whole organization`,
+    ],
+    [0],
+    `Policies that matter need enforced controls, not only instructions. Required reviews on sensitive paths block violations while other work continues at full speed.`,
   ],
 ];
 
