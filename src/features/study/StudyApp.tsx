@@ -20,7 +20,9 @@ import {
 import { flashcards as gh300Cards, type Flashcard } from "./gh300Deck";
 import { gh600Cards } from "./gh600Deck";
 import { QuizQuestion } from "./QuizQuestion";
+import { ReadinessSummary } from "./ReadinessSummary";
 import {
+  appendAttempt,
   isAnswerCorrect,
   readSavedStudy,
   shuffle,
@@ -200,10 +202,17 @@ export default function App() {
 
   const moveCard = useCallback(
     (direction: "learned" | "practice") => {
+      const at = Date.now();
       setStudy((current) => ({
         ...current,
         review: { ...current.review, [activeCard.id]: direction },
         skipped: current.skipped.filter((id) => id !== activeCard.id),
+        attempts: appendAttempt(current.attempts, {
+          id: activeCard.id,
+          correct: direction === "learned",
+          at,
+          mode: "flashcards",
+        }),
       }));
       advanceCard();
     },
@@ -367,6 +376,7 @@ export default function App() {
     setQuizSelections(selections);
     setQuizSubmitted(true);
     setQuizResults((current) => ({ ...current, [activeCard.id]: isCorrect }));
+    const at = Date.now();
     setStudy((current) => ({
       ...current,
       review: {
@@ -374,6 +384,12 @@ export default function App() {
         [activeCard.id]: isCorrect ? "learned" : "practice",
       },
       skipped: current.skipped.filter((id) => id !== activeCard.id),
+      attempts: appendAttempt(current.attempts, {
+        id: activeCard.id,
+        correct: isCorrect,
+        at,
+        mode: "quiz",
+      }),
     }));
   }
 
@@ -411,6 +427,7 @@ export default function App() {
       review: {},
       skipped: [],
       mode: current.mode,
+      attempts: [],
     }));
     setIsRevisitMode(false);
     setRevisitCardIds([]);
@@ -472,6 +489,7 @@ export default function App() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      if (event.repeat) return;
       if (mode === "flashcards" && event.key === "ArrowRight" && isRevealed)
         moveCard("learned");
       if (mode === "flashcards" && event.key === "ArrowLeft")
@@ -1015,6 +1033,13 @@ export default function App() {
           )}
         </section>
       </section>
+
+      <ReadinessSummary
+        cards={flashcards}
+        domains={studyDomains}
+        review={review}
+        onStartQuiz={startCategoryQuiz}
+      />
 
       <CategoryProgress
         key={selectedDeckId}
