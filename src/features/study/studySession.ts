@@ -133,7 +133,11 @@ export function readSavedStudy(
             ? resolveLegacyIndex(
                 parsed.currentIndex,
                 cards,
-                cardIdsAddedAfterIndexSaves,
+                // A save that has a card id already indexes the current deck;
+                // only saves from before ids were stored need the mapping.
+                parsed.currentCardId === undefined
+                  ? cardIdsAddedAfterIndexSaves
+                  : [],
               )
             : 0;
       return {
