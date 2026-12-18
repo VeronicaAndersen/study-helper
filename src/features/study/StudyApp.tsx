@@ -18,7 +18,7 @@ import {
   type ExamId,
 } from "./examDomains";
 import { flashcards as gh300Cards, type Flashcard } from "./gh300Deck";
-import { gh600Cards } from "./gh600Deck";
+import { gh600CardIdsAddedAfterIndexSaves, gh600Cards } from "./gh600Deck";
 import { QuizQuestion } from "./QuizQuestion";
 import {
   isAnswerCorrect,
@@ -37,7 +37,12 @@ type DeckId = "gh-300" | "ai-103" | "gh-600";
 
 const decks: Record<
   DeckId,
-  { examId: ExamId; cards: Flashcard[]; storageKey: string }
+  {
+    examId: ExamId;
+    cards: Flashcard[];
+    storageKey: string;
+    cardIdsAddedAfterIndexSaves?: readonly string[];
+  }
 > = {
   "gh-300": { examId: "GH-300", cards: gh300Cards, storageKey: STORAGE_KEY },
   "ai-103": {
@@ -49,6 +54,7 @@ const decks: Record<
     examId: "GH-600",
     cards: gh600Cards,
     storageKey: `${STORAGE_KEY}-gh-600`,
+    cardIdsAddedAfterIndexSaves: gh600CardIdsAddedAfterIndexSaves,
   },
 };
 
@@ -77,11 +83,12 @@ export default function App() {
     cards: flashcards,
     storageKey: studyStorageKey,
     examId: examLabel,
+    cardIdsAddedAfterIndexSaves,
   } = decks[selectedDeckId];
   const examBlueprint = getExamBlueprint(examLabel);
   const studyDomains = examBlueprint.domains;
   const [study, setStudy] = useState(() =>
-    readSavedStudy(flashcards, studyStorageKey),
+    readSavedStudy(flashcards, studyStorageKey, cardIdsAddedAfterIndexSaves),
   );
   const [hasPreviousAI103Progress, setHasPreviousAI103Progress] = useState(
     () => selectedDeckId === "ai-103" && hasLegacyAI103Progress(),
@@ -229,10 +236,14 @@ export default function App() {
   function changeDeck(nextDeckId: DeckId) {
     if (nextDeckId === selectedDeckId) return;
     studyByDeck.current[selectedDeckId] = study;
-    const { cards: nextCards, storageKey: nextStorageKey } = decks[nextDeckId];
+    const {
+      cards: nextCards,
+      storageKey: nextStorageKey,
+      cardIdsAddedAfterIndexSaves: nextAddedCardIds,
+    } = decks[nextDeckId];
     const nextStudy =
       studyByDeck.current[nextDeckId] ??
-      readSavedStudy(nextCards, nextStorageKey);
+      readSavedStudy(nextCards, nextStorageKey, nextAddedCardIds);
     const nextQuizOrder =
       nextStudy.mode === "quiz"
         ? (() => {

@@ -41,9 +41,25 @@ export function shuffle<T>(items: readonly T[]): T[] {
   return shuffled;
 }
 
+// Saves made before card ids were stored hold only a numeric index into the
+// deck as it was then. Map that index over the deck without the cards added
+// since, so the session resumes on the same card.
+function resolveLegacyIndex(
+  savedIndex: number,
+  cards: readonly Flashcard[],
+  addedCardIds: readonly string[],
+): number {
+  const legacyCards = cards.filter((card) => !addedCardIds.includes(card.id));
+  if (legacyCards.length === 0) return 0;
+  const legacyCard =
+    legacyCards[Math.max(0, Math.min(savedIndex, legacyCards.length - 1))];
+  return cards.indexOf(legacyCard);
+}
+
 export function readSavedStudy(
   cards: readonly Flashcard[] = flashcards,
   storageKey = STORAGE_KEY,
+  cardIdsAddedAfterIndexSaves: readonly string[] = [],
 ): SavedStudy {
   try {
     const saved = localStorage.getItem(storageKey);
@@ -76,7 +92,11 @@ export function readSavedStudy(
           ? savedCardIndex
           : typeof parsed.currentIndex === "number" &&
               Number.isInteger(parsed.currentIndex)
-            ? Math.max(0, Math.min(parsed.currentIndex, cards.length - 1))
+            ? resolveLegacyIndex(
+                parsed.currentIndex,
+                cards,
+                cardIdsAddedAfterIndexSaves,
+              )
             : 0;
       return {
         currentIndex,

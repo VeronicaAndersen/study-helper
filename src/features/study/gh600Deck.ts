@@ -972,3 +972,25 @@ export const gh600Cards: Flashcard[] = sourceQuestions.map(
     ...(explanation !== undefined && { explanation }),
   }),
 );
+
+// Cards inserted after saved sessions stored only a numeric index. Used to
+// migrate those saves to the right card; do not add later cards here.
+export const gh600CardIdsAddedAfterIndexSaves: readonly string[] = [
+  "G2Q20",
+  "G2Q21",
+  "G2Q22",
+  "G3Q10",
+  "G3Q11",
+  "G3Q12",
+  "G4Q11",
+  "G4Q12",
+  "G4Q13",
+  "G4Q14",
+  "G5Q13",
+  "G5Q14",
+  "G5Q15",
+  "G5Q16",
+  "G6Q9",
+  "G6Q10",
+  "G6Q11",
+].map((questionId) => `gh600-${questionId}`);
