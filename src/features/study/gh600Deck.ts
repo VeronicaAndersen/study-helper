@@ -952,13 +952,13 @@ const sourceQuestions: SourceQuestion[] = [
   [
     `G6Q11. Your organization's Responsible AI policy forbids agents from making changes that process personal data without a privacy review. How should you enforce this?`,
     [
-      `Add an enforced check, such as required reviewers through CODEOWNERS for the affected paths, so these changes cannot merge without the review`,
+      `Add CODEOWNERS for the affected paths plus a branch rule that requires code owner review, so these changes cannot merge without the review`,
       `Mention the policy in the agent's instructions and rely on it`,
       `Ask developers to remember the policy`,
       `Disable agents for the whole organization`,
     ],
     [0],
-    `Policies that matter need enforced controls, not only instructions. Required reviews on sensitive paths block violations while other work continues at full speed.`,
+    `Policies that matter need enforced controls, not only instructions. CODEOWNERS alone only requests a review; a branch protection rule or ruleset with "Require review from Code Owners" blocks the merge until the owners approve, while other work continues at full speed.`,
   ],
 ];
 
