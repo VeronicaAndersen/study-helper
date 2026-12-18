@@ -23,6 +23,7 @@ import { QuizQuestion } from "./QuizQuestion";
 import {
   isAnswerCorrect,
   readSavedStudy,
+  writeSavedStudy,
   shuffle,
   STORAGE_KEY,
   type SavedStudy,
@@ -160,11 +161,11 @@ export default function App() {
   }, [focusRequest]);
   useEffect(() => {
     try {
-      localStorage.setItem(studyStorageKey, JSON.stringify(study));
+      writeSavedStudy(study, flashcards, studyStorageKey);
     } catch {
       // Keep studying in memory if browser storage is unavailable.
     }
-  }, [study, studyStorageKey]);
+  }, [study, flashcards, studyStorageKey]);
 
   const learnedCount = Object.values(review).filter(
     (status) => status === "learned",
