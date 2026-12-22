@@ -1,6 +1,6 @@
 # Study Helper
 
-A React and TypeScript study app, branded "fieldnotes" in the UI, for Microsoft certification practice questions. It has two multiple-choice question decks:
+A React and TypeScript study app, branded "CertificateStudys" in the UI, for Microsoft certification practice questions. It has two multiple-choice question decks:
 
 | Deck                    | Questions | Source file                                       |
 | ----------------------- | --------- | ------------------------------------------------- |
