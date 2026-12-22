@@ -24,24 +24,29 @@ export function QuizQuestion({
     (choice) => !card.answers.includes(choice),
   );
   const feedbackTone = answerCorrect
-    ? "border-success bg-success-soft text-success"
+    ? "border-ok-line bg-ok-soft"
     : hasIncorrectChoice || card.answers.length === 1
-      ? "border-coral bg-coral-soft text-coral-dark"
-      : "border-sand-line bg-sand text-subtle";
+      ? "border-flag-line bg-flag-soft"
+      : "border-line-strong bg-track";
+  const feedbackHeadingTone = answerCorrect
+    ? "text-ok"
+    : hasIncorrectChoice || card.answers.length === 1
+      ? "text-flag-ink"
+      : "text-ink";
 
   return (
     <div className="flex flex-1 flex-col">
-      <h3 className="mb-4 mt-6 text-[23px] font-semibold leading-[1.45] tracking-[-.5px] max-[720px]:text-[20px]">
+      <h3 className="mb-3 mt-3 max-w-[64ch] text-[24px] font-semibold leading-[1.35] tracking-[-0.015em] max-[720px]:text-[20px]">
         {card.question}
       </h3>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[15px] text-muted">
         <span>
           {card.answers.length > 1
             ? "Select all that apply"
             : "Select one answer"}
         </span>
         {card.answers.length > 1 && (
-          <span className="rounded-full bg-track px-2.5 py-1 font-mono text-[12px]">
+          <span className="rounded-sm bg-track px-2.5 py-0.5 text-[14px] font-semibold tabular-nums text-ink">
             {selections.length} selected
           </span>
         )}
@@ -56,27 +61,27 @@ export function QuizQuestion({
           const isCorrectChoice = card.answers.includes(choice);
           const choiceClass = !submitted
             ? isSelected
-              ? "border-green-line bg-sand hover:bg-sand"
+              ? "border-ink shadow-[inset_0_0_0_1px_var(--color-ink)] hover:border-ink"
               : ""
             : isSelected
               ? isCorrectChoice
-                ? "border-success-line bg-success-soft text-success hover:border-success-line hover:bg-success-soft"
-                : "border-coral-line bg-coral-soft text-coral-dark hover:border-coral-line hover:bg-coral-soft"
+                ? "border-ok-line bg-ok-soft hover:border-ok-line hover:bg-ok-soft"
+                : "border-flag-line bg-flag-soft hover:border-flag-line hover:bg-flag-soft"
               : isCorrectChoice
-                ? "border-success-line bg-success-soft text-success hover:border-success-line hover:bg-success-soft"
+                ? "border-ok-line bg-ok-soft hover:border-ok-line hover:bg-ok-soft"
                 : "";
           const letterClass = !submitted
             ? isSelected
-              ? "border-subtle bg-subtle text-paper"
+              ? "border-ink bg-ink text-paper"
               : ""
             : isCorrectChoice
-              ? "border-success bg-success text-paper"
+              ? "border-ok bg-ok text-paper"
               : isSelected
-                ? "border-coral-dark bg-coral-dark text-paper"
+                ? "border-flag-ink bg-flag-ink text-paper"
                 : "";
           return (
             <button
-              className={`answer-choice cursor-pointer pr-10 transition-[border-color,background] duration-[160ms] hover:border-green-line hover:bg-hover disabled:cursor-default ${choiceClass}`}
+              className={`answer-choice cursor-pointer pr-10 transition-[border-color,background] duration-[160ms] hover:border-line-strong hover:bg-hover disabled:cursor-default ${choiceClass}`}
               key={choice}
               onClick={() => onSelectChoice(choice)}
               disabled={submitted}
@@ -87,10 +92,20 @@ export function QuizQuestion({
               </span>
               <span>{choice}</span>
               {submitted && isCorrectChoice && (
-                <Check className="absolute right-[10px]" size={14} />
+                <Check
+                  className="absolute right-3 text-ok"
+                  size={18}
+                  role="img"
+                  aria-label="Correct answer"
+                />
               )}
               {submitted && isSelected && !isCorrectChoice && (
-                <X className="absolute right-[10px]" size={14} />
+                <X
+                  className="absolute right-3 text-flag-ink"
+                  size={18}
+                  role="img"
+                  aria-label="Wrong answer"
+                />
               )}
             </button>
           );
@@ -108,17 +123,19 @@ export function QuizQuestion({
       )}
       {submitted && (
         <div
-          className={`mt-4 flex flex-col gap-2 rounded-2xl border-l-2 px-4 py-3 text-[15px] leading-relaxed ${feedbackTone}`}
+          className={`mt-4 flex flex-col gap-1.5 rounded-md border px-4 py-3 text-[15px] leading-relaxed text-ink ${feedbackTone}`}
           aria-live="polite"
         >
-          <strong className="font-semibold">
+          <strong
+            className={`font-display text-[18px] font-semibold ${feedbackHeadingTone}`}
+          >
             {answerCorrect ? "Correct" : "Not quite"}
           </strong>
           {!answerCorrect && (
             <span>Correct answer: {card.answers.join(", ")}</span>
           )}
           {card.explanation && (
-            <span className="text-subtle">{card.explanation}</span>
+            <span className="text-muted">{card.explanation}</span>
           )}
         </div>
       )}

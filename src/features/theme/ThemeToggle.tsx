@@ -73,7 +73,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-track text-ink transition-colors duration-200 hover:bg-sand-line"
+      className="icon-action"
       onClick={cycle}
       aria-label={`Theme: ${LABELS[preference]}. Switch to ${LABELS[next]}`}
       title={`Theme: ${LABELS[preference]} (click for ${LABELS[next]})`}
