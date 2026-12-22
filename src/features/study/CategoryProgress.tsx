@@ -218,7 +218,7 @@ export function CategoryProgress({
                           key={metric}
                         >
                           <button
-                            className={`min-h-11 min-w-11 cursor-pointer rounded-[4px] border-0 px-2 text-inherit transition-colors hover:bg-track ${isSelected ? "bg-accent font-semibold text-on-accent hover:bg-accent" : "bg-transparent"}`}
+                            className={`min-h-11 min-w-11 cursor-pointer rounded-[4px] border-0 px-2 text-inherit transition-colors ${isSelected ? "bg-accent font-semibold text-on-accent hover:bg-accent" : "bg-transparent hover:bg-track"}`}
                             type="button"
                             aria-label={`View ${count} ${metricLabel} question${count === 1 ? "" : "s"} in ${domain.name}`}
                             aria-expanded={isSelected}
