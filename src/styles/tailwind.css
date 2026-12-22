@@ -1,71 +1,107 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
 
 /*
- * Theme tokens. Light values live here; dark values override the same
- * variables below, so every utility (bg-paper, text-ink, ...) follows the
- * active theme. data-theme on <html> is set by src/features/theme.
+ * Theme tokens: a surveyor's field notebook under glass. Frosted panes over a
+ * lightbox, green field ink, survey-yellow for progress and flagging-tape pink
+ * for cards to revisit. Lines, tracks and hovers are translucent so they read
+ * on any pane.
+ * Light values live here; dark values override the same variables below, so
+ * every utility (bg-paper, text-ink, ...) follows the active theme.
+ * data-theme on <html> is set by src/features/theme.
  */
 @theme {
-  --color-ink: #1d1d1f;
-  --color-muted: #6e6e73;
-  --color-subtle: #6e6e73;
-  --color-faint: #aeaeb2;
-  --color-green: #0071e3;
-  --color-green-dark: #0062c4;
-  --color-green-soft: #e8f1fd;
-  --color-green-line: #99c5f5;
-  --color-signal: #34c759;
-  --color-coral: #ff3b30;
-  --color-coral-dark: #d70015;
-  --color-coral-soft: #fff0ef;
-  --color-coral-line: #ffc1bd;
-  --color-sand: #f5f5f7;
-  --color-sand-line: #d2d2d7;
-  --color-warn-soft: #fff8e5;
-  --color-warn-line: #ffe08a;
-  --color-line: #e5e5ea;
-  --color-success: #006d32;
-  --color-success-soft: #e9f8ee;
-  --color-success-line: #a6e3b4;
-  --color-paper: #ffffff;
-  --color-on-accent: #ffffff;
-  --color-canvas: #f5f5f7;
-  --color-track: #e8e8ed;
-  --color-hover: #f5f5f7;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
-  --font-mono: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  --color-canvas: #e9ede2;
+  --color-paper: #f7f8f3;
+  --color-ink: #1f3b2d;
+  --color-muted: #435649;
+  --color-faint: #6c7c71;
+  --color-line: rgb(31 59 45 / 0.14);
+  --color-line-strong: rgb(31 59 45 / 0.3);
+  --color-track: rgb(31 59 45 / 0.1);
+  --color-hover: rgb(255 255 255 / 0.5);
+  --color-focus: #1f3b2d;
+
+  --color-accent: #f2c81b;
+  --color-accent-soft: #fbf1c2;
+  --color-accent-line: #dcb72a;
+  --color-on-accent: #1f3b2d;
+
+  --color-flag: #c2366c;
+  --color-flag-ink: #a3285a;
+  --color-flag-soft: #f8e1ea;
+  --color-flag-line: #e3a1ba;
+  --color-on-flag: #ffffff;
+
+  --color-ok: #2c6a3c;
+  --color-ok-soft: #dcebd6;
+  --color-ok-line: #9cc59f;
+
+  --font-display:
+    "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  :root[data-theme='dark'] {
+  :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-ink: #f5f5f7;
-    --color-muted: #a1a1a6;
-    --color-subtle: #a1a1a6;
-    --color-faint: #636366;
-    --color-green: #0a84ff;
-    --color-green-dark: #409cff;
-    --color-green-soft: #0a2a4a;
-    --color-green-line: #1d4f86;
-    --color-signal: #30d158;
-    --color-coral: #ff453a;
-    --color-coral-dark: #ff6961;
-    --color-coral-soft: #3a1614;
-    --color-coral-line: #6b2622;
-    --color-sand: #2c2c2e;
-    --color-sand-line: #3a3a3c;
-    --color-warn-soft: #332a10;
-    --color-warn-line: #6b5a20;
-    --color-line: #38383a;
-    --color-success: #30d158;
-    --color-success-soft: #0f2e18;
-    --color-success-line: #1f5c30;
-    --color-paper: #1c1c1e;
-    --color-on-accent: #ffffff;
-    --color-canvas: #000000;
-    --color-track: #2c2c2e;
-    --color-hover: #2c2c2e;
+    --color-canvas: #16211b;
+    --color-paper: #1d2a23;
+    --color-ink: #e4eadf;
+    --color-muted: #b0beb3;
+    --color-faint: #7d8f82;
+    --color-line: rgb(255 255 255 / 0.1);
+    --color-line-strong: rgb(255 255 255 / 0.2);
+    --color-track: rgb(255 255 255 / 0.08);
+    --color-hover: rgb(255 255 255 / 0.06);
+    --color-focus: #f2c81b;
+
+    --color-accent: #e8be1a;
+    --color-accent-soft: #3a3314;
+    --color-accent-line: #6b5a20;
+    --color-on-accent: #16211b;
+
+    --color-flag: #f06a98;
+    --color-flag-ink: #f48bb0;
+    --color-flag-soft: #3a1a27;
+    --color-flag-line: #6b2a45;
+    --color-on-flag: #16211b;
+
+    --color-ok: #8fd19e;
+    --color-ok-soft: #1e3a27;
+    --color-ok-line: #3b6b47;
+
+    --glass-fill: rgb(30 46 38 / 0.5);
+    --glass-slab: rgb(32 48 40 / 0.62);
+    --glass-sheen: rgb(255 255 255 / 0.05);
+    --glass-rim: rgb(255 255 255 / 0.1);
+    --glass-highlight: rgb(255 255 255 / 0.12);
+    --glass-drop: rgb(0 0 0 / 0.55);
+    --glass-choice: rgb(255 255 255 / 0.04);
+    --glass-solid: #1d2a23;
+    --light-yellow: rgb(232 190 26 / 0.16);
+    --light-pink: rgb(240 106 152 / 0.14);
+    --light-green: rgb(70 150 100 / 0.3);
+  }
+
+  /*
+   * Glass tokens. Panes are frosted, tinted toward the notebook paper, and sit
+   * over a lightbox lit with the brand's own field colors.
+   */
+  :root {
+    --glass-fill: rgb(248 250 244 / 0.5);
+    --glass-slab: rgb(250 252 247 / 0.62);
+    --glass-sheen: rgb(255 255 255 / 0.55);
+    --glass-rim: rgb(31 59 45 / 0.12);
+    --glass-highlight: rgb(255 255 255 / 0.85);
+    --glass-drop: rgb(31 59 45 / 0.32);
+    --glass-choice: rgb(255 255 255 / 0.42);
+    --glass-solid: #f7f8f3;
+    --light-yellow: rgb(242 200 27 / 0.5);
+    --light-pink: rgb(194 54 108 / 0.24);
+    --light-green: rgb(64 140 96 / 0.42);
   }
 
   :root {
@@ -73,45 +109,166 @@
     color: var(--color-ink);
     background: var(--color-canvas);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    letter-spacing: -0.01em;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     font-optical-sizing: auto;
-    font-weight: 400;
   }
 
   body {
     min-width: 320px;
     min-height: 100vh;
+    background: transparent;
+  }
+
+  /* The lightbox behind every pane. Fixed so the glass has something to frost
+     as the page scrolls. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        60vmax 42vmax at 6% -4%,
+        var(--light-yellow),
+        transparent 62%
+      ),
+      radial-gradient(
+        50vmax 46vmax at 104% 26%,
+        var(--light-pink),
+        transparent 64%
+      ),
+      radial-gradient(
+        70vmax 52vmax at 34% 108%,
+        var(--light-green),
+        transparent 62%
+      ),
+      var(--color-canvas);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
   }
 
   button,
   a,
-  [role='button'] {
+  [role="button"] {
     -webkit-tap-highlight-color: transparent;
   }
 
-  button:focus-visible,
-  a:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--color-green) 50%, transparent);
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
+  }
+
+  /* Headings focused by script for screen readers are not controls. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
   }
 }
 
 @layer components {
+  /* Frosted pane: panels, tables, controls. */
+  .glass {
+    border: 1px solid var(--glass-rim);
+    border-radius: 16px;
+    background: var(--glass-fill);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 18px 40px -28px var(--glass-drop);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+  }
+
+  /* Thin glass for the sticky header: no radius, only a bottom edge. */
+  .glass-bar {
+    border-bottom: 1px solid var(--glass-rim);
+    background: var(--glass-fill);
+    box-shadow: inset 0 -1px 0 var(--glass-highlight);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+
+  /* The study card: a thick slab of glass with a lit top edge and a sheen. */
+  .glass-slab {
+    border: 1px solid var(--glass-rim);
+    border-radius: 24px;
+    background:
+      linear-gradient(
+        118deg,
+        transparent 18%,
+        var(--glass-sheen) 34%,
+        transparent 52%
+      ),
+      var(--glass-slab);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      inset 0 -3px 0 var(--color-track),
+      0 36px 70px -36px var(--glass-drop);
+    -webkit-backdrop-filter: blur(30px) saturate(1.8);
+    backdrop-filter: blur(30px) saturate(1.8);
+  }
+
+  /* A strip of flagging tape stuck to the card's top edge. */
+  .tape {
+    position: absolute;
+    top: -12px;
+    right: 28px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 18px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.2;
+    transform: rotate(-3deg);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      calc(100% - 5px) 25%,
+      100% 50%,
+      calc(100% - 5px) 75%,
+      100% 100%,
+      0 100%,
+      5px 75%,
+      0 50%,
+      5px 25%
+    );
+    animation: tape-stick 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  .tape-learned {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .tape-revisit {
+    background: var(--color-flag);
+    color: var(--color-on-flag);
+  }
+
   .answer-choice {
     display: flex;
     position: relative;
     min-height: 56px;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     border: 1px solid var(--color-line);
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 12px 16px;
-    background: var(--color-paper);
+    background: var(--glass-choice);
     text-align: left;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
   }
 
@@ -121,61 +278,131 @@
     height: 28px;
     flex-shrink: 0;
     place-items: center;
-    border: 1px solid var(--color-sand-line);
-    border-radius: 999px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 8px;
     color: var(--color-muted);
-    font-size: 13px;
+    font-family: var(--font-display);
+    font-size: 14px;
     font-weight: 600;
   }
 
   .primary-action {
     display: inline-flex;
-    min-height: 46px;
+    min-height: 48px;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    border: 1px solid var(--color-green);
-    border-radius: 980px;
-    background: var(--color-green);
+    border: 1px solid var(--color-accent-line);
+    border-radius: 12px;
+    background: var(--color-accent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      0 10px 24px -14px var(--color-accent-line);
     padding: 10px 22px;
     color: var(--color-on-accent);
-    font-size: 15px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 650;
     cursor: pointer;
-    transition: background-color 160ms, transform 120ms;
+    transition:
+      filter 160ms,
+      transform 120ms;
   }
 
-  .primary-action:hover:enabled { background: var(--color-green-dark); }
-  .primary-action:active:enabled { transform: scale(0.97); }
+  .primary-action:hover:enabled {
+    filter: brightness(0.95);
+  }
+  .primary-action:active:enabled {
+    transform: translateY(1px);
+  }
   .primary-action:disabled {
-    border-color: transparent;
+    box-shadow: none;
+    border-color: var(--color-line);
     background: var(--color-track);
     color: var(--color-muted);
     cursor: not-allowed;
   }
+
+  .secondary-action {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    padding: 8px 16px;
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms;
+  }
+
+  .secondary-action:hover:enabled {
+    background: var(--color-hover);
+  }
+  .secondary-action:disabled {
+    color: var(--color-faint);
+    cursor: not-allowed;
+  }
+
+  .icon-action {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: var(--glass-choice);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 160ms;
+  }
+
+  .icon-action:hover {
+    background: var(--color-hover);
+  }
 }
 
-.brand-mark::before,
-.brand-mark::after,
-.brand-mark span {
-  content: '';
-  position: absolute;
-  display: block;
-  width: 1px;
-  height: 19px;
-  background: var(--color-green);
+@keyframes tape-stick {
+  from {
+    opacity: 0;
+    transform: rotate(-3deg) translateY(-6px) scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg);
+  }
 }
 
-.brand-mark::before { transform: rotate(0deg); }
-.brand-mark::after { transform: rotate(60deg); }
-.brand-mark span { transform: rotate(120deg); }
+/* Fall back to solid paper when blur is unavailable or transparency is
+   unwanted, so text never sits on a busy backdrop. */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  :root {
+    --glass-fill: var(--glass-solid);
+    --glass-slab: var(--glass-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-fill: var(--glass-solid);
+    --glass-slab: var(--glass-solid);
+    --glass-choice: var(--glass-solid);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

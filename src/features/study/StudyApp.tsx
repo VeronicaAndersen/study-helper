@@ -7,7 +7,6 @@ import {
   Layers,
   ListChecks,
   RotateCcw,
-  Sparkles,
 } from "lucide-react";
 import { ThemeToggle } from "../theme/ThemeToggle";
 import { CategoryProgress } from "./CategoryProgress";
@@ -512,26 +511,39 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isRevealed, mode, moveCard]);
 
+  const activeStatus = review[activeCard.id];
+  const tape =
+    mode === "flashcards" && dragOffset > 24
+      ? "learned"
+      : mode === "flashcards" && dragOffset < -24
+        ? "revisit"
+        : activeStatus === "learned"
+          ? "learned"
+          : activeStatus === "practice"
+            ? "revisit"
+            : null;
+  const sessionSegments = [
+    { key: "learned", count: learnedCount, className: "bg-accent" },
+    { key: "revisit", count: practiceCount, className: "bg-flag" },
+    { key: "skipped", count: skipped.length, className: "bg-line-strong" },
+  ];
+
   return (
-    <main className="relative mx-auto min-h-screen max-w-[1320px] px-10 max-[960px]:px-6 max-[720px]:px-4">
-      <header className="sticky top-0 z-20 -mx-10 flex h-[64px] items-center justify-between border-b border-line bg-canvas/80 px-10 backdrop-blur-xl backdrop-saturate-150 max-[960px]:-mx-6 max-[960px]:px-6 max-[720px]:-mx-4 max-[720px]:h-[56px] max-[720px]:px-4">
+    <main className="relative mx-auto min-h-screen max-w-[1180px] px-10 max-[960px]:px-6 max-[720px]:px-4">
+      <header className="sticky top-0 z-20 -mx-10 flex h-16 items-center justify-between glass-bar px-10 max-[960px]:-mx-6 max-[960px]:px-6 max-[720px]:-mx-4 max-[720px]:h-14 max-[720px]:px-4">
         <a
-          className="inline-flex items-center gap-[10px] text-[19px] font-bold tracking-[-.3px] text-ink no-underline"
+          className="font-display text-[22px] font-bold tracking-[-0.02em] text-ink no-underline"
           href="#study"
-          aria-label="Fieldnotes home"
         >
-          <span className="brand-mark relative grid size-[25px] rotate-[-32deg] place-items-center rounded-full border-[1.5px] border-green bg-paper">
-            <span />
-          </span>
-          <span>fieldnotes</span>
+          fieldnotes
         </a>
-        <div className="flex items-center gap-[23px] max-[720px]:gap-2">
+        <div className="flex items-center gap-3 max-[720px]:gap-2">
           <label className="sr-only" htmlFor="exam-deck">
             Certification exam
           </label>
           <select
             id="exam-deck"
-            className="min-h-9 cursor-pointer rounded-full border-0 bg-track px-4 text-[13px] font-medium text-ink hover:bg-sand-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+            className="glass min-h-10 cursor-pointer rounded-[10px] px-3 text-[15px] font-semibold text-ink"
             value={selectedDeckId}
             onChange={(event) => changeDeck(event.target.value as DeckId)}
             onKeyDown={(event) => {
@@ -543,13 +555,9 @@ export default function App() {
             <option value="ai-103">AI-103</option>
             <option value="gh-600">GH-600</option>
           </select>
-          <span className="flex items-center gap-[9px] font-mono text-[12px] tracking-[.04em] text-subtle max-[720px]:hidden">
-            <span className="size-[7px] rounded-full bg-signal shadow-[0_0_0_3px_var(--color-green-soft)]" />{" "}
-            STUDY SESSION
-          </span>
           <ThemeToggle />
           <button
-            className="grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-track text-ink transition-colors duration-200 hover:bg-sand-line"
+            className="icon-action"
             onClick={resetSession}
             aria-label="Reset study session"
             title="Reset session"
@@ -561,7 +569,7 @@ export default function App() {
 
       {selectedDeckId === "ai-103" && hasPreviousAI103Progress && (
         <p
-          className="mx-auto mt-4 max-w-[1100px] rounded-lg border border-warn-line bg-warn-soft px-4 py-3 text-[13px] leading-relaxed text-ink"
+          className="mt-4 rounded-2xl border border-accent-line bg-accent-soft px-4 py-3 text-[15px] leading-relaxed text-ink"
           role="status"
         >
           The AI-103 question set has changed. Your previous saved session
@@ -570,93 +578,108 @@ export default function App() {
       )}
 
       <section
-        className="mx-auto my-12 grid max-w-[1100px] grid-cols-[240px_minmax(0,1fr)] items-start gap-16 max-[960px]:grid-cols-[200px_minmax(0,1fr)] max-[960px]:gap-8 max-[720px]:my-6 max-[720px]:flex max-[720px]:flex-col max-[720px]:gap-6 scroll-mt-[72px] max-[720px]:scroll-mt-[64px]"
+        className="my-12 grid scroll-mt-[72px] grid-cols-[250px_minmax(0,1fr)] items-start gap-14 max-[960px]:grid-cols-[210px_minmax(0,1fr)] max-[960px]:gap-8 max-[720px]:my-6 max-[720px]:flex max-[720px]:scroll-mt-16 max-[720px]:flex-col max-[720px]:gap-6"
         id="study"
       >
         <aside
-          className="pt-[21px] max-[720px]:grid max-[720px]:w-full max-[720px]:grid-cols-1 max-[720px]:items-start max-[720px]:pt-0"
+          className="pt-2 max-[720px]:w-full max-[720px]:pt-0"
           aria-label="Study progress"
         >
-          <div className="flex items-center gap-[9px] whitespace-nowrap font-mono text-[11px] tracking-[.04em] text-green-dark max-[720px]:col-span-full">
-            <span className="inline-block h-px w-5 bg-coral" /> YOUR STUDY DESK
-          </div>
-          <h1 className="mb-3 mt-6 font-display text-[44px] font-bold leading-[1.08] tracking-[-0.03em] max-[960px]:text-[34px] max-[720px]:mb-0 max-[720px]:mt-3 max-[720px]:text-[28px]">
-            A little closer to{" "}
-            <span className="bg-gradient-to-r from-[#0071e3] to-[#7d3cf2] bg-clip-text text-transparent">
-              knowing.
-            </span>
+          <h1 className="text-[56px] font-extrabold leading-none tracking-[-0.035em] max-[960px]:text-[44px] max-[720px]:text-[36px]">
+            {examLabel}
           </h1>
-          <p className="m-0 text-[15px] leading-[1.7] text-muted max-[720px]:hidden">
-            Small steps make
-            <br />
-            strong memories.
+          <p className="mt-3 text-[15px] leading-relaxed text-muted">
+            Practice questions for the {examLabel} certification exam.
           </p>
 
-          <div className="mt-[60px] border-t border-line pt-[17px] max-[720px]:col-span-full max-[720px]:ml-0 max-[720px]:mt-4 max-[720px]:w-full max-[720px]:pt-3">
-            <div className="flex justify-between font-mono text-[11px] tracking-[.04em] text-subtle max-[720px]:text-[11px]">
-              <span>SESSION PROGRESS</span>
-              <span className="text-green">
-                {reviewedCount + skipped.length}
-                <span className="text-green-dark"> / {flashcards.length}</span>
+          <div className="mt-8 border-t border-line pt-5 max-[720px]:mt-4 max-[720px]:pt-4">
+            <p className="flex items-baseline justify-between text-[15px]">
+              <span className="font-semibold">Session progress</span>
+              <span className="tabular-nums text-muted">
+                {reviewedCount + skipped.length} of {flashcards.length}
               </span>
-            </div>
+            </p>
             <div
-              className="mt-3 h-2 overflow-hidden rounded-full bg-track"
+              className="mt-3 flex h-3 overflow-hidden rounded-sm bg-track"
               role="progressbar"
               aria-label="Session progress"
               aria-valuenow={Math.round(progress)}
               aria-valuemin={0}
               aria-valuemax={100}
             >
-              <span
-                className="block h-full bg-green transition-[width] duration-300"
-                style={{ width: `${progress}%` }}
-              />
+              {sessionSegments.map(
+                ({ key, count, className }) =>
+                  count > 0 && (
+                    <span
+                      key={key}
+                      className={`block h-full transition-[width] duration-300 ${className}`}
+                      style={{ width: `${(count / flashcards.length) * 100}%` }}
+                    />
+                  ),
+              )}
             </div>
-            <div className="mt-4 flex flex-col gap-[9px] text-[13px] text-green-dark max-[720px]:mt-[10px] max-[720px]:flex-row max-[720px]:gap-4 max-[720px]:text-[12px] max-[380px]:gap-3 max-[380px]:text-[11px]">
-              <span className="flex items-center gap-[7px] whitespace-nowrap max-[720px]:gap-1">
-                <Check className="text-success max-[720px]:w-3" size={14} />{" "}
-                {learnedCount} learned
-              </span>
-              <button
-                className="flex min-h-11 cursor-pointer items-center gap-[7px] border-0 bg-transparent p-0 text-left text-green-dark hover:text-green-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green max-[720px]:gap-1"
-                type="button"
-                aria-expanded={isRevisitListOpen}
-                aria-controls="revisit-card-list"
-                onClick={() => setIsRevisitListOpen((open) => !open)}
-              >
-                <RotateCcw className="text-coral max-[720px]:w-3" size={13} />{" "}
-                {practiceCount} to revisit
-                <ChevronDown
-                  className={`transition-transform ${isRevisitListOpen ? "rotate-180" : ""}`}
-                  size={12}
+            <ul className="mt-4 flex list-none flex-col gap-1 p-0 text-[15px] max-[720px]:flex-row max-[720px]:flex-wrap max-[720px]:gap-x-5">
+              <li className="flex min-h-11 items-center gap-2">
+                <span
+                  className="size-3 rounded-sm bg-accent"
+                  aria-hidden="true"
                 />
-              </button>
-            </div>
+                {learnedCount} learned
+              </li>
+              <li>
+                <button
+                  className="flex min-h-11 cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left text-ink hover:underline"
+                  type="button"
+                  aria-expanded={isRevisitListOpen}
+                  aria-controls="revisit-card-list"
+                  onClick={() => setIsRevisitListOpen((open) => !open)}
+                >
+                  <span
+                    className="size-3 rounded-sm bg-flag"
+                    aria-hidden="true"
+                  />
+                  {practiceCount} to revisit
+                  <ChevronDown
+                    className={`text-muted transition-transform ${isRevisitListOpen ? "rotate-180" : ""}`}
+                    size={14}
+                    aria-hidden="true"
+                  />
+                </button>
+              </li>
+              {skipped.length > 0 && (
+                <li className="flex min-h-11 items-center gap-2 text-muted">
+                  <span
+                    className="size-3 rounded-sm bg-line-strong"
+                    aria-hidden="true"
+                  />
+                  {skipped.length} skipped
+                </li>
+              )}
+            </ul>
             {isRevisitListOpen && (
               <div
                 id="revisit-card-list"
-                className="mt-3 max-h-[220px] overflow-y-auto border-y border-line"
+                className="mt-2 max-h-[240px] overflow-y-auto border-y border-line"
                 aria-label="Cards to revisit"
               >
                 {practiceCount === 0 ? (
-                  <p className="my-3 text-[12px] text-muted">
-                    No cards to revisit yet.
+                  <p className="my-3 text-[14px] text-muted">
+                    No cards to revisit yet. Swipe a card left to flag it.
                   </p>
                 ) : (
                   flashcards.map(
                     (card, index) =>
                       review[card.id] === "practice" && (
                         <button
-                          className="flex w-full cursor-pointer flex-col items-start gap-1 border-0 border-b border-line bg-transparent px-1 py-[10px] text-left last:border-b-0 hover:bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-green"
+                          className="flex w-full cursor-pointer flex-col items-start gap-1 border-0 border-b border-line bg-transparent px-1 py-3 text-left last:border-b-0 hover:bg-hover"
                           key={card.id}
                           type="button"
                           onClick={() => viewRevisitCard(index)}
                         >
-                          <span className="font-mono text-[11px] text-coral-dark">
+                          <span className="text-[13px] font-semibold text-flag-ink">
                             {card.subject}
                           </span>
-                          <span className="text-[12px] leading-[1.4] text-ink">
+                          <span className="text-[14px] leading-snug text-ink">
                             {card.question}
                           </span>
                         </button>
@@ -666,52 +689,35 @@ export default function App() {
               </div>
             )}
           </div>
-
-          <div className="mt-[46px] flex items-center gap-[11px] border-t border-line pt-[18px] max-[720px]:hidden">
-            <div className="grid size-[31px] place-items-center bg-green-soft text-green">
-              <Sparkles size={16} />
-            </div>
-            <div className="flex flex-1 flex-col gap-1">
-              <span className="text-[13px] font-semibold">
-                {examLabel} exam prep
-              </span>
-              <span className="text-[12px] text-green-dark">
-                Original practice questions
-              </span>
-            </div>
-            <span className="self-start font-mono text-[12px] text-green-dark">
-              {String(flashcards.length).padStart(2, "0")}
-            </span>
-          </div>
         </aside>
 
-        <section className="min-w-0 w-full" aria-label="Flashcard study area">
+        <section className="w-full min-w-0" aria-label="Flashcard study area">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div
-              className="flex w-fit gap-0.5 rounded-[10px] bg-track p-[2px]"
+              className="glass flex w-fit rounded-[14px] p-1"
               role="tablist"
               aria-label="Study mode"
             >
               <button
                 role="tab"
                 aria-selected={mode === "flashcards"}
-                className={`flex min-h-9 cursor-pointer items-center gap-2 rounded-[8px] border-0 px-5 py-1.5 text-[13px] font-semibold transition-all ${mode === "flashcards" ? "bg-paper text-ink shadow-[0_3px_8px_#0000001f,0_3px_1px_#0000000a]" : "bg-transparent text-muted hover:text-ink"}`}
+                className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-[10px] border-0 px-4 text-[15px] font-semibold transition-colors ${mode === "flashcards" ? "bg-ink text-paper" : "bg-transparent text-muted hover:text-ink"}`}
                 onClick={() => changeMode("flashcards")}
               >
-                <Layers size={15} /> Flashcards
+                <Layers size={16} aria-hidden="true" /> Flashcards
               </button>
               <button
                 role="tab"
                 aria-selected={mode === "quiz"}
-                className={`flex min-h-9 cursor-pointer items-center gap-2 rounded-[8px] border-0 px-5 py-1.5 text-[13px] font-semibold transition-all ${mode === "quiz" ? "bg-paper text-ink shadow-[0_3px_8px_#0000001f,0_3px_1px_#0000000a]" : "bg-transparent text-muted hover:text-ink"}`}
+                className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-[10px] border-0 px-4 text-[15px] font-semibold transition-colors ${mode === "quiz" ? "bg-ink text-paper" : "bg-transparent text-muted hover:text-ink"}`}
                 onClick={() => changeMode("quiz")}
               >
-                <ListChecks size={15} /> Quiz
+                <ListChecks size={16} aria-hidden="true" /> Quiz
               </button>
             </div>
             {(isRevisitMode || quizCategory) && (
               <button
-                className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg border border-line bg-paper px-3 py-2 text-[13px] text-green-dark hover:text-green-dark"
+                className="secondary-action"
                 type="button"
                 onClick={() => {
                   if (quizCategory && !isRevisitMode) {
@@ -730,54 +736,35 @@ export default function App() {
                   setIsRevealed(false);
                 }}
               >
-                All cards
+                Back to all cards
               </button>
             )}
           </div>
-          <div className="mb-[19px] flex items-end justify-between max-[720px]:mb-[14px]">
-            <div>
-              <div className="font-mono text-[11px] tracking-[.04em] text-green-dark">
-                CERTIFICATION REVIEW <span className="px-1 text-faint">/</span>{" "}
-                {activeCard.subject.toUpperCase()}
-              </div>
-              <h2
-                ref={studyHeadingRef}
-                tabIndex={-1}
-                className="mt-2 text-[17px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
-              >
-                {isRevisitMode
-                  ? "Revisit"
-                  : quizCategory
-                    ? `${quizDomain?.name ?? "Domain"} quiz`
-                    : mode === "quiz"
-                      ? "Quick quiz"
-                      : "Quick study"}{" "}
-                <span className="text-faint">·</span>{" "}
-                <b className="text-[15px] font-normal text-green-dark">
-                  {deckPosition + 1} of {studyDeck.length}
-                </b>
-              </h2>
-            </div>
-            <div
-              className="flex items-baseline gap-[7px] font-mono text-[13px] text-faint"
-              aria-label={`Card ${deckPosition + 1} of ${studyDeck.length}`}
-            >
-              <span className="text-[20px] text-green">
-                {String(deckPosition + 1).padStart(2, "0")}
-              </span>
-              <span className="text-faint">/</span>
-              <span>{String(studyDeck.length).padStart(2, "0")}</span>
-            </div>
-          </div>
+          <h2
+            ref={studyHeadingRef}
+            tabIndex={-1}
+            className="mb-5 flex flex-wrap items-baseline gap-x-3 text-[26px] font-bold tracking-[-0.02em] max-[720px]:mb-4 max-[720px]:text-[22px]"
+          >
+            {isRevisitMode
+              ? "Revisit"
+              : quizCategory
+                ? `${quizDomain?.name ?? "Domain"} quiz`
+                : mode === "quiz"
+                  ? "Quick quiz"
+                  : "Quick study"}
+            <span className="font-sans text-[15px] font-normal tracking-normal text-muted tabular-nums">
+              Card {deckPosition + 1} of {studyDeck.length}
+            </span>
+          </h2>
 
           {mode === "quiz" && !isQuizComplete && (
-            <div className="mb-4" aria-label="Quiz progress">
-              <div className="mb-2 flex justify-between font-mono text-[11px] text-subtle">
+            <div className="mb-5" aria-label="Quiz progress">
+              <div className="mb-2 flex justify-between text-[14px] tabular-nums text-muted">
                 <span>{quizAttemptedCount} answered</span>
                 <span>{quizRemainingCount} remaining</span>
               </div>
               <div
-                className="h-2 overflow-hidden rounded-full bg-track"
+                className="h-2 overflow-hidden rounded-sm bg-track"
                 role="progressbar"
                 aria-label="Quiz progress"
                 aria-valuenow={Math.round(
@@ -787,7 +774,7 @@ export default function App() {
                 aria-valuemax={100}
               >
                 <span
-                  className="block h-full bg-green transition-[width] duration-300"
+                  className="block h-full bg-ink transition-[width] duration-300"
                   style={{
                     width: `${(quizAttemptedCount / studyDeck.length) * 100}%`,
                   }}
@@ -797,10 +784,10 @@ export default function App() {
           )}
 
           <div
-            className={`relative min-h-[405px] max-[720px]:min-h-[410px] ${mode === "quiz" && isQuizComplete ? "hidden" : ""}`}
+            className={`relative min-h-[405px] ${mode === "quiz" && isQuizComplete ? "hidden" : ""}`}
           >
             <article
-              className={`relative flex min-h-[405px] select-none flex-col rounded-[22px] border border-line bg-paper p-7 shadow-[0_2px_12px_#0000000a,0_12px_40px_#0000000f] transition-[transform,box-shadow] duration-200 max-[720px]:min-h-[410px] max-[720px]:p-5 ${mode === "flashcards" ? "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green" : ""}`}
+              className={`glass-slab relative flex min-h-[405px] select-none flex-col p-8 transition-transform duration-200 max-[720px]:p-5 ${mode === "flashcards" ? "cursor-pointer" : ""}`}
               style={{
                 transform: `translateX(${dragOffset}px) rotate(${dragOffset / 24}deg)`,
               }}
@@ -830,18 +817,33 @@ export default function App() {
               }
               aria-live="polite"
             >
-              <div className="flex items-center justify-between border-b border-line pb-[17px]">
-                <span className="font-mono text-[11px] tracking-[.04em] text-green">
-                  {mode === "quiz"
-                    ? "QUESTION"
-                    : isRevealed
-                      ? "THE ANSWER"
-                      : "QUESTION"}
+              {tape && (
+                <span
+                  key={tape}
+                  className={`tape ${tape === "learned" ? "tape-learned" : "tape-revisit"}`}
+                  aria-hidden="true"
+                >
+                  {tape === "learned" ? (
+                    <>
+                      <Check size={15} strokeWidth={2.5} /> Learned
+                    </>
+                  ) : (
+                    <>
+                      <RotateCcw size={14} strokeWidth={2.5} /> Revisit
+                    </>
+                  )}
                 </span>
-                <span className="rounded-full bg-sand px-3 py-[5px] text-[12px] font-medium text-muted">
-                  {activeCard.subject}
-                </span>
-              </div>
+              )}
+              <p className="pr-28 text-[14px] font-semibold text-muted max-[720px]:pr-24">
+                {activeCard.subject}
+                {(activeStatus === "learned" ||
+                  activeStatus === "practice") && (
+                  <span className="sr-only">
+                    , marked{" "}
+                    {activeStatus === "learned" ? "learned" : "to revisit"}
+                  </span>
+                )}
+              </p>
               {mode === "quiz" ? (
                 <QuizQuestion
                   card={activeCard}
@@ -853,13 +855,13 @@ export default function App() {
                 />
               ) : !isRevealed ? (
                 <div className="flex flex-1 flex-col">
-                  <h3 className="mb-4 mt-6 text-[23px] font-semibold leading-[1.45] tracking-[-.5px] max-[720px]:text-[20px]">
+                  <h3 className="mb-4 mt-3 max-w-[64ch] text-[24px] font-semibold leading-[1.35] tracking-[-0.015em] max-[720px]:text-[20px]">
                     {activeCard.question}
                   </h3>
                   {activeCard.answers.length > 1 && (
-                    <div className="mb-4 text-[13px] text-muted">
-                      Multiple correct answers
-                    </div>
+                    <p className="mb-4 text-[15px] text-muted">
+                      More than one answer is correct.
+                    </p>
                   )}
                   <div
                     className="grid grid-cols-1 gap-2.5"
@@ -875,95 +877,80 @@ export default function App() {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-auto flex items-center justify-between pt-[19px]">
-                    <span className="text-[13px] text-muted">
-                      Tap anywhere to reveal the answer
-                    </span>
-                    <ArrowRight className="text-green" size={15} />
-                  </div>
+                  <p className="mt-auto pt-5 text-[15px] text-muted">
+                    Tap the card to see the answer.
+                  </p>
                 </div>
               ) : (
-                <div className="flex flex-1 flex-col pt-6">
+                <div className="flex flex-1 flex-col">
                   <div id="revealed-answer-description">
-                    <div className="mb-4 font-mono text-[12px] tracking-[.04em] text-green-dark">
-                      THE CORRECT ANSWER
-                    </div>
-                    <div className="flex flex-col gap-3">
+                    <p className="mb-3 mt-3 font-display text-[18px] font-semibold">
+                      {activeCard.answers.length > 1
+                        ? "Correct answers"
+                        : "Correct answer"}
+                    </p>
+                    <div className="flex flex-col gap-2.5">
                       {activeCard.answers.map((answer) => (
                         <div
-                          className="flex items-start gap-3 rounded-2xl border border-line bg-green-soft p-4"
+                          className="flex items-start gap-3 rounded-xl border border-accent-line bg-accent-soft p-4"
                           key={answer}
                         >
-                          <span className="choice-letter border-green text-green-dark">
+                          <span className="choice-letter border-ink text-ink">
                             {String.fromCharCode(
                               65 + activeCard.choices.indexOf(answer),
                             )}
                           </span>
-                          <h3 className="pt-0.5 text-[18px] font-medium leading-relaxed tracking-[-.3px]">
+                          <h3 className="pt-0.5 font-sans text-[18px] font-semibold leading-relaxed">
                             {answer}
                           </h3>
                         </div>
                       ))}
                     </div>
                     {activeCard.explanation && (
-                      <p className="m-0 max-w-[410px] text-[13px] leading-[1.65] text-subtle">
+                      <p className="mt-4 max-w-[64ch] text-[15px] leading-[1.65] text-muted">
                         {activeCard.explanation}
                       </p>
                     )}
                   </div>
                   <button
-                    className="mt-4 flex min-h-11 w-fit cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-[13px] text-green-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+                    className="mt-4 flex min-h-11 w-fit cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-[15px] font-semibold text-ink hover:underline"
                     type="button"
                     onClick={(event) => {
                       event.stopPropagation();
                       setIsRevealed(false);
                     }}
                   >
-                    <ArrowLeft size={14} /> Back to question
+                    <ArrowLeft size={15} aria-hidden="true" /> Back to question
                   </button>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5">
-                    <span className="text-[13px] text-muted">
-                      How well did it stick?
-                    </span>
-                    <span className="font-mono text-[11px] tracking-[.04em] text-muted">
-                      SWIPE TO SORT
-                    </span>
-                  </div>
+                  <p className="mt-auto border-t border-line pt-4 text-[15px] text-muted">
+                    How well did it stick? Swipe right if you knew it, left to
+                    revisit it later.
+                  </p>
                 </div>
               )}
             </article>
-            {mode === "flashcards" && dragOffset > 24 && (
-              <div className="pointer-events-none absolute right-[22px] top-[72px] z-[3] flex rotate-[8deg] items-center gap-[5px] rounded-full border-2 border-success bg-paper px-3 py-[6px] text-[12px] font-semibold tracking-[.04em] text-success">
-                GOT IT <Check size={16} />
-              </div>
-            )}
-            {mode === "flashcards" && dragOffset < -24 && (
-              <div className="pointer-events-none absolute left-[22px] top-[72px] z-[3] flex -rotate-[8deg] items-center gap-[5px] rounded-full border-2 border-coral bg-paper px-3 py-[6px] font-semibold text-[12px] tracking-[.04em] text-coral-dark">
-                REVISIT <RotateCcw size={14} />
-              </div>
-            )}
           </div>
 
           {mode === "quiz" && isQuizComplete && (
             <article
-              className="mt-4 flex min-h-[300px] flex-col items-center justify-center rounded-[22px] border border-line bg-paper px-6 py-10 text-center shadow-[0_2px_12px_#0000000a,0_12px_40px_#0000000f]"
+              className="glass-slab flex min-h-[300px] flex-col items-start justify-center px-8 py-10 max-[720px]:px-5"
               aria-live="polite"
             >
-              <span className="grid size-[42px] place-items-center rounded-full bg-green-soft text-green">
-                <Check size={23} />
-              </span>
-              <h3 className="mb-1 mt-4 font-display text-[27px] font-semibold">
+              <h3 className="text-[34px] font-bold tracking-[-0.02em]">
                 Quiz complete
               </h3>
-              <p className="mb-5 mt-2 text-[15px] leading-relaxed text-muted">
-                You got {quizCorrectCount} of {studyDeck.length} questions
-                correct (
-                {Math.round((quizCorrectCount / studyDeck.length) * 100)}%).
+              <p className="mt-2 text-[18px] leading-relaxed">
+                You got{" "}
+                <strong className="font-semibold">
+                  {quizCorrectCount} of {studyDeck.length}
+                </strong>{" "}
+                right ({Math.round((quizCorrectCount / studyDeck.length) * 100)}
+                %).
               </p>
-              <div className="mb-6 flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-[13px] text-muted">
-                <span>{quizAnsweredCount - quizCorrectCount} incorrect</span>
-                <span>{quizSkippedIds.length} skipped</span>
-              </div>
+              <p className="mb-6 mt-1 text-[15px] tabular-nums text-muted">
+                {quizAnsweredCount - quizCorrectCount} wrong,{" "}
+                {quizSkippedIds.length} skipped
+              </p>
               <button
                 className="primary-action"
                 type="button"
@@ -980,49 +967,38 @@ export default function App() {
                   )
                 }
               >
-                Quiz again <RotateCcw size={14} />
+                <RotateCcw size={16} aria-hidden="true" /> Quiz again
               </button>
             </article>
           )}
 
           {mode === "flashcards" ? (
             <>
-              <div className="mt-[25px] flex items-center justify-center gap-[15px] max-[720px]:mt-[22px] max-[720px]:gap-2">
+              <div className="mt-6 flex items-center gap-3 max-[720px]:mt-5">
                 <button
-                  className="flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-paper px-4 text-[15px] font-medium text-coral-dark shadow-[0_1px_3px_#00000014] transition-colors hover:bg-coral-soft"
+                  className="secondary-action min-h-12 flex-1 whitespace-nowrap max-[720px]:px-3 border-flag-line text-flag-ink hover:bg-flag-soft"
                   onClick={() => moveCard("practice")}
                 >
-                  <RotateCcw size={16} />
-                  <span>Needs practice</span>
-                  <span className="ml-auto font-mono text-[12px] text-green-dark max-[720px]:hidden">
-                    ←
-                  </span>
+                  <RotateCcw size={16} aria-hidden="true" />
+                  Needs practice
                 </button>
-                <span className="font-mono text-[11px] text-green-dark max-[720px]:text-[11px]">
-                  OR
-                </span>
                 <button
                   className="primary-action flex-1"
                   onClick={() => moveCard("learned")}
                   disabled={!isRevealed}
                 >
-                  <Check size={17} />
-                  <span>Got it</span>
-                  <span className="ml-auto font-mono text-[12px] max-[720px]:hidden">
-                    →
-                  </span>
+                  <Check size={17} aria-hidden="true" />
+                  Got it
                 </button>
               </div>
-              <div className="mt-[15px] text-center text-[12px] text-green-dark max-[720px]:text-[11px]">
-                <span className="mr-1 align-[-1px] text-[15px] text-green">
-                  ↔
-                </span>{" "}
-                Swipe the card to sort it after checking your answer
-              </div>
+              <p className="mt-3 text-center text-[14px] text-muted">
+                Check the answer first, then sort the card with a swipe or the
+                arrow keys.
+              </p>
             </>
           ) : (
             !isQuizComplete && (
-              <div className="mt-[25px] flex items-center justify-center gap-[15px] max-[720px]:mt-[19px]">
+              <div className="mt-6 flex items-center gap-3 max-[720px]:mt-5">
                 <button
                   className="primary-action max-[720px]:flex-1"
                   disabled={!quizSubmitted}
@@ -1030,11 +1006,11 @@ export default function App() {
                 >
                   {deckPosition === studyDeck.length - 1
                     ? "See results"
-                    : "Next question"}{" "}
-                  <ArrowRight size={15} />
+                    : "Next question"}
+                  <ArrowRight size={16} aria-hidden="true" />
                 </button>
                 <button
-                  className="min-h-11 cursor-pointer rounded-lg border-0 bg-transparent px-4 text-[15px] text-muted hover:bg-track disabled:cursor-default disabled:opacity-50"
+                  className="min-h-11 cursor-pointer rounded-xl border-0 bg-transparent px-4 text-[15px] font-semibold text-muted hover:bg-track disabled:cursor-default disabled:opacity-50"
                   disabled={quizSubmitted}
                   onClick={skipQuizQuestion}
                 >
@@ -1064,11 +1040,8 @@ export default function App() {
         onStartQuiz={startCategoryQuiz}
       />
 
-      <footer className="flex min-h-[56px] items-center justify-between border-t border-line font-mono text-[11px] tracking-[.04em] text-muted max-[720px]:min-h-[48px]">
-        <span>MAKE ROOM FOR CURIOSITY</span>
-        <span className="font-sans text-[12px] tracking-normal">
-          One card at a time <span className="ml-[5px] text-coral-dark">✳</span>
-        </span>
+      <footer className="flex min-h-14 items-center border-t border-line text-[14px] text-muted">
+        One card at a time.
       </footer>
     </main>
   );

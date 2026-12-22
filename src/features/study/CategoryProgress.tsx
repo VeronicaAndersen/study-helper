@@ -92,25 +92,25 @@ export function CategoryProgress({
 
   return (
     <section
-      className="mx-auto mb-10 max-w-[1100px] rounded-[22px] border border-line bg-paper p-6 shadow-[0_4px_24px_#0000000a] max-[720px]:p-4"
+      className="mb-12 border-t-2 border-ink pt-6"
       aria-labelledby="category-progress-heading"
     >
       <div className="mb-5">
         <h2
           id="category-progress-heading"
-          className="text-[22px] font-bold tracking-[-0.02em]"
+          className="text-[26px] font-bold tracking-[-0.02em]"
         >
           Progress by exam domain
         </h2>
         <p className="mt-1 text-[15px] text-muted">
           Exam-domain weights measured as of {measuredAsOf}.
         </p>
-        <p className="mt-2 text-[13px] text-muted min-[721px]:hidden">
+        <p className="mt-2 text-[14px] text-muted min-[721px]:hidden">
           Swipe the table to see all domains and quiz actions.
         </p>
       </div>
       <div
-        className="overflow-x-auto rounded-2xl border border-line"
+        className="glass overflow-x-auto"
         role="region"
         aria-label="Exam-domain progress table"
         tabIndex={0}
@@ -125,39 +125,39 @@ export function CategoryProgress({
             a question in more than one domain. Reviewed includes learned and
             revisit cards; skipped is tracked separately.
           </caption>
-          <thead className="border-b border-line bg-canvas text-muted">
+          <thead className="border-b border-line-strong text-[14px] text-muted">
             <tr>
               <th
                 scope="col"
-                className="min-w-[280px] px-2 py-3 text-left font-medium"
+                className="min-w-[280px] px-3 py-3 text-left font-semibold"
               >
                 Exam domain
               </th>
               <th
                 scope="col"
-                className="whitespace-nowrap px-2 py-3 font-medium"
+                className="whitespace-nowrap px-2 py-3 font-semibold"
               >
                 Weight
               </th>
-              <th scope="col" className="px-2 py-3 font-medium">
+              <th scope="col" className="px-2 py-3 font-semibold">
                 Total
               </th>
-              <th scope="col" className="px-2 py-3 font-medium">
+              <th scope="col" className="px-2 py-3 font-semibold">
                 Learned
               </th>
-              <th scope="col" className="px-2 py-3 font-medium">
+              <th scope="col" className="px-2 py-3 font-semibold">
                 Revisit
               </th>
-              <th scope="col" className="px-2 py-3 font-medium">
+              <th scope="col" className="px-2 py-3 font-semibold">
                 Skipped
               </th>
-              <th scope="col" className="px-2 py-3 font-medium">
+              <th scope="col" className="px-2 py-3 font-semibold">
                 Unseen
               </th>
-              <th scope="col" className="px-2 py-3 font-medium">
+              <th scope="col" className="px-2 py-3 font-semibold">
                 Reviewed
               </th>
-              <th scope="col" className="px-2 py-3 text-left font-medium">
+              <th scope="col" className="px-2 py-3 text-left font-semibold">
                 Quiz
               </th>
             </tr>
@@ -198,7 +198,10 @@ export function CategoryProgress({
                     key={domain.id}
                     className="border-b border-line last:border-b-0 hover:bg-hover"
                   >
-                    <th scope="row" className="px-2 py-3 text-left font-medium">
+                    <th
+                      scope="row"
+                      className="px-3 py-3 text-left font-semibold"
+                    >
                       {domain.name}
                     </th>
                     <td className="whitespace-nowrap px-2 py-3">
@@ -211,11 +214,11 @@ export function CategoryProgress({
                       const metricLabel = metricLabels[metric];
                       return (
                         <td
-                          className={`px-2 py-3 ${metric === "learned" ? "text-success" : metric === "revisit" ? "text-coral-dark" : metric === "unseen" ? "text-muted" : ""}`}
+                          className={`px-2 py-3 ${metric === "learned" ? "text-ok" : metric === "revisit" ? "text-flag-ink" : metric === "unseen" ? "text-muted" : ""}`}
                           key={metric}
                         >
                           <button
-                            className={`min-h-11 min-w-11 cursor-pointer rounded-lg border-0 px-2 text-inherit transition-colors hover:bg-green-soft hover:text-green-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green ${isSelected ? "bg-green-soft font-semibold text-green-dark" : "bg-transparent"}`}
+                            className={`min-h-11 min-w-11 cursor-pointer rounded-[4px] border-0 px-2 text-inherit transition-colors hover:bg-track ${isSelected ? "bg-accent font-semibold text-on-accent hover:bg-accent" : "bg-transparent"}`}
                             type="button"
                             aria-label={`View ${count} ${metricLabel} question${count === 1 ? "" : "s"} in ${domain.name}`}
                             aria-expanded={isSelected}
@@ -236,7 +239,7 @@ export function CategoryProgress({
                     })}
                     <td className="px-2 py-3 text-left">
                       <button
-                        className="min-h-11 cursor-pointer whitespace-nowrap rounded-full border-0 bg-green-soft px-4 text-[13px] font-semibold text-green-dark hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green disabled:cursor-not-allowed disabled:text-muted"
+                        className="secondary-action whitespace-nowrap text-[14px]"
                         type="button"
                         disabled={total === 0}
                         onClick={() => onStartQuiz(domain.id)}
@@ -255,18 +258,18 @@ export function CategoryProgress({
       {selectedProgress && (
         <div
           id="category-question-list"
-          className="mt-5 rounded-2xl border border-line p-4"
+          className="glass mt-5 p-4"
           aria-labelledby="category-question-heading"
         >
           <h3
             id="category-question-heading"
-            className="mb-3 text-[14px] font-semibold"
+            className="mb-3 text-[18px] font-semibold"
           >
-            {selectedDomain?.name} · {metricLabels[selectedProgress.metric]}{" "}
+            {selectedDomain?.name}: {metricLabels[selectedProgress.metric]}{" "}
             questions
           </h3>
           {selectedQuestions.length === 0 ? (
-            <p className="my-2 text-[13px] text-muted">
+            <p className="my-2 text-[15px] text-muted">
               No questions match this progress count yet.
             </p>
           ) : (
@@ -277,7 +280,7 @@ export function CategoryProgress({
                   key={card.id}
                 >
                   <button
-                    className="min-h-12 w-full cursor-pointer rounded-lg border-0 bg-transparent px-3 py-3 text-left text-[14px] leading-relaxed text-ink hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-green"
+                    className="min-h-12 w-full cursor-pointer rounded-[4px] border-0 bg-transparent px-3 py-3 text-left text-[15px] leading-relaxed text-ink hover:bg-hover"
                     type="button"
                     onClick={() => onViewCard(index)}
                   >
