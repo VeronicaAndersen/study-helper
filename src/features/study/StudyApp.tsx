@@ -535,7 +535,7 @@ export default function App() {
           className="font-display text-[22px] font-bold tracking-[-0.02em] text-ink no-underline"
           href="#study"
         >
-          fieldnotes
+          CertificateStudys
         </a>
         <div className="flex items-center gap-3 max-[720px]:gap-2">
           <label className="sr-only" htmlFor="exam-deck">
