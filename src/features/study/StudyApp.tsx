@@ -530,14 +530,16 @@ export default function App() {
 
   return (
     <main className="relative mx-auto min-h-screen max-w-[1180px] px-10 max-[960px]:px-6 max-[720px]:px-4">
-      <header className="sticky top-0 z-20 -mx-10 flex h-16 items-center justify-between glass-bar px-10 max-[960px]:-mx-6 max-[960px]:px-6 max-[720px]:-mx-4 max-[720px]:h-14 max-[720px]:px-4">
+      <header className="sticky top-0 z-20 -mx-10 flex h-16 items-center justify-between gap-3 glass-bar px-10 max-[960px]:-mx-6 max-[960px]:px-6 max-[720px]:-mx-4 max-[720px]:h-14 max-[720px]:px-4">
         <a
-          className="font-display text-[22px] font-bold tracking-[-0.02em] text-ink no-underline"
+          className="min-w-0 font-display text-[22px] font-bold leading-none tracking-[-0.02em] text-ink no-underline [overflow-wrap:anywhere] max-[720px]:text-[17px]"
           href="#study"
         >
-          CertificateStudys
+          Certificate
+          <wbr />
+          Studys
         </a>
-        <div className="flex items-center gap-3 max-[720px]:gap-2">
+        <div className="flex shrink-0 items-center gap-3 max-[720px]:gap-2">
           <label className="sr-only" htmlFor="exam-deck">
             Certification exam
           </label>
