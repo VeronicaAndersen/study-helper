@@ -60,7 +60,8 @@ const decks: Record<
 };
 
 function isDeckId(value: string | null): value is DeckId {
-  return value !== null && value in decks;
+  // Own keys only: `in` would also accept inherited names like "constructor".
+  return value !== null && Object.prototype.hasOwnProperty.call(decks, value);
 }
 
 function hasLegacyAI103Progress() {
