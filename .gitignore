@@ -3,3 +3,10 @@ dist
 .codegraph/
 .tokensave/
 .claude/
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Local environment files (may hold secrets)
+.env*
+!.env.example
